@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLXCK - Cart</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="cart-page">
+    <!-- Dynamic Notch Navigation -->
+    <header class="dynamic-notch-header">
+        <div class="dynamic-notch notch-compact" id="dynamic-notch">
+            <div class="notch-content">
+                <!-- Compact State: Logo + Time -->
+                <div class="notch-compact-content" id="notch-compact">
+                    <div class="yeezy-logo">
+                        <span>BLXCK</span>
+                    </div>
+                    <div class="notch-time" id="notch-time">12:00</div>
+                    <div class="status-indicator"></div>
+                </div>
+
+                <!-- Expanded State: Nav Items + Center Logo/Time -->
+                <div class="notch-expanded-content" id="notch-expanded" style="display: none;">
+                    <div class="notch-nav-section left">
+                        <a href="index.html#footwear" class="notch-nav-item" data-category="footwear" data-description="Footwear collection">
+                            <span>FOOTWEAR</span>
+                        </a>
+                        <a href="index.html#apparel" class="notch-nav-item" data-category="apparel" data-description="Apparel collection">
+                            <span>APPAREL</span>
+                        </a>
+                    </div>
+
+                    <div class="notch-center">
+                        <div class="yeezy-logo-small">
+                            <span>BLXCK</span>
+                        </div>
+                        <div class="notch-time-small" id="notch-time-expanded">12:00</div>
+                    </div>
+
+                    <div class="notch-nav-section right">
+                        <a href="index.html#accessories" class="notch-nav-item" data-category="accessories" data-description="Accessories collection">
+                            <span>ACCESSORIES</span>
+                        </a>
+                        <button class="notch-nav-item cart-action" id="cart-icon-expanded" data-description="Shopping cart">
+                            <span>CART</span>
+                            <span class="cart-badge-expanded" id="cart-count-expanded">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tooltip -->
+            <div class="nav-tooltip" id="nav-tooltip" style="display: none;">
+                <span id="tooltip-text"></span>
+                <div class="tooltip-arrow"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Back Button -->
+    <div class="back-button-container">
+        <button class="back-button" onclick="goBack()">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+    </div>
+
+    <!-- Cart Container -->
+    <div class="cart-container">
+        <!-- Left Side: Order Summary (Fixed) -->
+        <div class="cart-left-section">
+            <div class="order-summary">
+                <h2 class="section-title">ORDER SUMMARY</h2>
+                
+                <div class="cart-items-list" id="cart-items-list">
+                    <!-- Cart items will be dynamically populated -->
+                </div>
+                
+                <div class="order-totals">
+                    <div class="total-row subtotal">
+                        <span>Subtotal</span>
+                        <span id="subtotal-amount">R 0</span>
+                    </div>
+                    <div class="total-row shipping">
+                        <span>Shipping</span>
+                        <span id="shipping-amount">R 150</span>
+                    </div>
+                    <div class="total-row tax">
+                        <span>Tax (15%)</span>
+                        <span id="tax-amount">R 0</span>
+                    </div>
+                    <div class="total-row final-total">
+                        <span>Total</span>
+                        <span id="final-total">R 0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Checkout Form (Scrollable) -->
+        <div class="cart-right-section">
+            <div class="checkout-form">
+                <h2 class="section-title">CHECKOUT</h2>
+                
+                <form id="checkout-form">
+                    <!-- Contact Information -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Contact Information</h3>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Email address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="tel" id="phone" placeholder="Phone number" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Information -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Shipping Address</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="first-name" placeholder="First name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="last-name" placeholder="Last name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="address" placeholder="Street address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="city" placeholder="City" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="postal-code" placeholder="Postal code" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <select id="province" required>
+                                <option value="">Select province</option>
+                                <option value="WC">Western Cape</option>
+                                <option value="GP">Gauteng</option>
+                                <option value="KZN">KwaZulu-Natal</option>
+                                <option value="EC">Eastern Cape</option>
+                                <option value="FS">Free State</option>
+                                <option value="LP">Limpopo</option>
+                                <option value="MP">Mpumalanga</option>
+                                <option value="NC">Northern Cape</option>
+                                <option value="NW">North West</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method Selection -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Payment Method</h3>
+                        
+                        <!-- Saved Payment Methods -->
+                        <div class="saved-payment-methods" id="saved-payment-methods">
+                            <!-- Saved cards will be populated here -->
+                        </div>
+                        
+                        <!-- Add New Payment Method Button -->
+                        <button type="button" class="add-payment-btn" id="add-payment-btn" onclick="togglePaymentForm()">
+                            <i class="fas fa-plus"></i>
+                            <span>ADD PAYMENT METHOD</span>
+                        </button>
+                        
+                        <!-- New Payment Method Form -->
+                        <div class="payment-form-container" id="payment-form-container" style="display: none;">
+                            <div class="payment-form">
+                                <div class="form-header">
+                                    <h4>Add Payment Method</h4>
+                                    <button type="button" class="close-payment-form" onclick="togglePaymentForm()">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <input type="text" id="new-card-number" placeholder="Card number" maxlength="19">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <input type="text" id="new-expiry-date" placeholder="MM/YY" maxlength="5">
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" id="new-cvv" placeholder="CVV" maxlength="3">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" id="new-cardholder-name" placeholder="Name on card">
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="button" class="cancel-btn" onclick="togglePaymentForm()">Cancel</button>
+                                    <button type="button" class="save-card-btn" onclick="savePaymentMethod()">Save Card</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-submit">
+                        <button type="submit" class="submit-order-btn" id="submit-order">
+                            <span>COMPLETE ORDER</span>
+                            <span class="submit-total" id="submit-total">R 0</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Payment Methods Storage
+        let savedPaymentMethods = JSON.parse(localStorage.getItem('paymentMethods')) || [];
+        let selectedPaymentMethod = null;
+        
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('yeezy-cart')) || [];
+        const shippingCost = 150;
+        const taxRate = 0.15;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTime();
+            setInterval(updateTime, 1000);
+            setupNotchInteractions();
+            loadCartItems();
+            calculateTotals();
+            setupFormValidation();
+            updateCartCount();
+            loadSavedPaymentMethods();
+        });
+
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour12: false, 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            const timeElements = document.querySelectorAll('#notch-time, #notch-time-expanded');
+            timeElements.forEach(element => {
+                if (element) element.textContent = timeString;
+            });
+        }
+
+        // Payment method functions
+        function loadSavedPaymentMethods() {
+            const container = document.getElementById('saved-payment-methods');
+            
+            if (savedPaymentMethods.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = savedPaymentMethods.map((method, index) => `
+                <div class="payment-method-card ${index === 0 ? 'selected' : ''}" onclick="selectPaymentMethod(${index})">
+                    <div class="payment-method-info">
+                        <div class="card-details">
+                            <div class="card-icon">${method.type}</div>
+                            <div class="card-info">
+                                <div class="card-number">•••• •••• •••• ${method.lastFour}</div>
+                                <div class="card-expiry">${method.expiry}</div>
+                            </div>
+                        </div>
+                        <div class="selected-indicator"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Select first payment method by default
+            if (savedPaymentMethods.length > 0) {
+                selectedPaymentMethod = 0;
+            }
+        }
+
+        function selectPaymentMethod(index) {
+            selectedPaymentMethod = index;
+            document.querySelectorAll('.payment-method-card').forEach((card, i) => {
+                card.classList.toggle('selected', i === index);
+            });
+        }
+
+        function togglePaymentForm() {
+            const container = document.getElementById('payment-form-container');
+            const isActive = container.classList.contains('active');
+            
+            if (isActive) {
+                container.classList.remove('active');
+                setTimeout(() => {
+                    container.style.display = 'none';
+                }, 300);
+                clearPaymentForm();
+            } else {
+                container.style.display = 'flex';
+                setTimeout(() => {
+                    container.classList.add('active');
+                }, 10);
+            }
+        }
+
+        function clearPaymentForm() {
+            document.getElementById('new-card-number').value = '';
+            document.getElementById('new-expiry-date').value = '';
+            document.getElementById('new-cvv').value = '';
+            document.getElementById('new-cardholder-name').value = '';
+        }
+
+        function savePaymentMethod() {
+            const cardNumber = document.getElementById('new-card-number').value.trim();
+            const expiryDate = document.getElementById('new-expiry-date').value.trim();
+            const cvv = document.getElementById('new-cvv').value.trim();
+            const cardholderName = document.getElementById('new-cardholder-name').value.trim();
+
+            // Basic validation
+            if (!cardNumber || !expiryDate || !cvv || !cardholderName) {
+                alert('Please fill in all payment method fields');
+                return;
+            }
+
+            if (cardNumber.replace(/\s/g, '').length < 13) {
+                alert('Please enter a valid card number');
+                return;
+            }
+
+            if (!/^\d{2}\/\d{2}$/.test(expiryDate)) {
+                alert('Please enter expiry date in MM/YY format');
+                return;
+            }
+
+            if (cvv.length < 3) {
+                alert('Please enter a valid CVV');
+                return;
+            }
+
+            // Determine card type
+            const firstDigit = cardNumber.replace(/\s/g, '')[0];
+            let cardType = 'CARD';
+            if (firstDigit === '4') cardType = 'VISA';
+            else if (firstDigit === '5') cardType = 'MC';
+            else if (firstDigit === '3') cardType = 'AMEX';
+
+            // Create payment method object
+            const newPaymentMethod = {
+                type: cardType,
+                lastFour: cardNumber.replace(/\s/g, '').slice(-4),
+                expiry: expiryDate,
+                cardholderName: cardholderName
+            };
+
+            // Add to saved methods
+            savedPaymentMethods.push(newPaymentMethod);
+            localStorage.setItem('paymentMethods', JSON.stringify(savedPaymentMethods));
+
+            // Reload payment methods and close form
+            loadSavedPaymentMethods();
+            togglePaymentForm();
+            
+            // Select the newly added payment method
+            selectPaymentMethod(savedPaymentMethods.length - 1);
+        }
+
+        function loadCartItems() {
+            const cartItemsList = document.getElementById('cart-items-list');
+            cartItemsList.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = '<div class="empty-cart-message">Your cart is empty</div>';
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item-summary';
+                cartItem.innerHTML = `
+                    <div class="item-details">
+                        <h4 class="item-name">${item.name}</h4>
+                        <p class="item-info">Size: ${item.size || 'One Size'}</p>
+                        <p class="item-quantity">Qty: ${item.quantity}</p>
+                    </div>
+                    <div class="item-price">R ${(item.price * item.quantity).toLocaleString()}</div>
+                    <button class="remove-item" onclick="removeItem(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                cartItemsList.appendChild(cartItem);
+            });
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('yeezy-cart', JSON.stringify(cart));
+            loadCartItems();
+            calculateTotals();
+            updateCartCount();
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * taxRate;
+            const total = subtotal + shippingCost + tax;
+
+            document.getElementById('subtotal-amount').textContent = `R ${subtotal.toLocaleString()}`;
+            document.getElementById('tax-amount').textContent = `R ${Math.round(tax).toLocaleString()}`;
+            document.getElementById('final-total').textContent = `R ${Math.round(total).toLocaleString()}`;
+            document.getElementById('submit-total').textContent = `R ${Math.round(total).toLocaleString()}`;
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartBadges = document.querySelectorAll('.cart-badge-expanded');
+            cartBadges.forEach(badge => {
+                badge.textContent = totalItems;
+            });
+        }
+
+        function setupFormValidation() {
+            // New payment method form formatting
+            const newCardNumberInput = document.getElementById('new-card-number');
+            if (newCardNumberInput) {
+                newCardNumberInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                    let formattedValue = value.match(/.{1,4}/g)?.join(' ');
+                    e.target.value = formattedValue || '';
+                });
+            }
+
+            const newExpiryInput = document.getElementById('new-expiry-date');
+            if (newExpiryInput) {
+                newExpiryInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length >= 2) {
+                        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    }
+                    e.target.value = value;
+                });
+            }
+
+            const newCvvInput = document.getElementById('new-cvv');
+            if (newCvvInput) {
+                newCvvInput.addEventListener('input', function(e) {
+                    e.target.value = e.target.value.replace(/\D/g, '');
+                });
+            }
+
+            // Form submission
+            document.getElementById('checkout-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                processOrder();
+            });
+        }
+
+        function processOrder() {
+            // Check if payment method is selected
+            if (savedPaymentMethods.length > 0 && selectedPaymentMethod === null) {
+                alert('Please select a payment method');
+                return;
+            }
+            
+            if (savedPaymentMethods.length === 0) {
+                alert('Please add a payment method');
+                return;
+            }
+            
+            // Simulate order processing
+            const submitButton = document.getElementById('submit-order');
+            const originalText = submitButton.innerHTML;
+            
+            submitButton.innerHTML = '<span>PROCESSING...</span>';
+            submitButton.disabled = true;
+            
+            setTimeout(() => {
+                alert('Order placed successfully! You will receive a confirmation email shortly.');
+                // Clear cart
+                cart = [];
+                localStorage.setItem('yeezy-cart', JSON.stringify(cart));
+                // Redirect to home
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+
+        // Back navigation
+        function goBack() {
+            window.history.back();
+        }
+
+        // Notch interactions (simplified version)
+        function setupNotchInteractions() {
+            const notch = document.getElementById('dynamic-notch');
+            const compactContent = document.getElementById('notch-compact');
+            const expandedContent = document.getElementById('notch-expanded');
+            
+            if (!notch || !compactContent || !expandedContent) return;
+            
+            let isExpanded = false;
+            let hoverTimeout = null;
+            
+            function expandNotch() {
+                if (isExpanded) return;
+                isExpanded = true;
+                
+                notch.classList.remove('notch-compact');
+                notch.classList.add('notch-expanded');
+                
+                compactContent.style.display = 'none';
+                expandedContent.style.display = 'flex';
+            }
+            
+            function collapseNotch() {
+                if (!isExpanded) return;
+                isExpanded = false;
+                
+                notch.classList.remove('notch-expanded');
+                notch.classList.add('notch-compact');
+                
+                expandedContent.style.display = 'none';
+                compactContent.style.display = 'flex';
+            }
+            
+            notch.addEventListener('mouseenter', expandNotch);
+            notch.addEventListener('mouseleave', () => {
+                hoverTimeout = setTimeout(collapseNotch, 300);
+            });
+        }
+
+        // Close payment form when clicking outside
+        document.addEventListener('DOMContentLoaded', function() {
+            const paymentFormContainer = document.getElementById('payment-form-container');
+            if (paymentFormContainer) {
+                paymentFormContainer.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        togglePaymentForm();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="format-detection" content="telephone=no">
+    <title>BLXCK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Third-Party Integrations -->
+    <!-- Google Analytics removed to prevent console errors -->
+    <!-- To add GA: Replace GA_MEASUREMENT_ID with actual tracking ID -->
+    
+    <!-- Font Awesome Icons (Free CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS (Animate On Scroll) Library (Free) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper.js for Product Carousels (Free) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<body>
+    <!-- Dynamic Notch Navigation -->
+    <header class="dynamic-notch-header">
+        <div class="dynamic-notch notch-compact" id="dynamic-notch">
+            <div class="notch-content">
+                <!-- Compact State: Logo + Time -->
+                <div class="notch-compact-content" id="notch-compact">
+                    <div class="yeezy-logo">
+                        <span>BLXCK</span>
+                    </div>
+                    <div class="notch-time" id="notch-time">12:00</div>
+                    <div class="status-indicator"></div>
+                </div>
+
+                <!-- Expanded State: Nav Items + Center Logo/Time -->
+                <div class="notch-expanded-content" id="notch-expanded" style="display: none;">
+                    <div class="notch-nav-section left">
+                        <a href="#" class="notch-nav-item" data-category="footwear" data-description="Footwear collection">
+                            <span>FOOTWEAR</span>
+                        </a>
+                        <a href="#" class="notch-nav-item" data-category="apparel" data-description="Apparel collection">
+                            <span>APPAREL</span>
+                        </a>
+                    </div>
+
+                    <div class="notch-center">
+                        <div class="yeezy-logo-small">
+                            <span>BLXCK</span>
+                        </div>
+                        <div class="notch-time-small" id="notch-time-expanded">12:00</div>
+                    </div>
+
+                    <div class="notch-nav-section right">
+                        <a href="#" class="notch-nav-item" data-category="accessories" data-description="Accessories collection">
+                            <span>ACCESSORIES</span>
+                        </a>
+                        <button class="notch-nav-item cart-action" id="cart-icon-expanded" data-description="Shopping cart">
+                            <span>CART</span>
+                            <span class="cart-badge-expanded" id="cart-count-expanded">0</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Fullscreen Navigation Content (Outside notch structure) -->
+    <div class="notch-fullscreen-content" id="notch-fullscreen-content">
+        <div class="notch-fullscreen-header">
+            <div class="yeezy-logo">BLXCK</div>
+            <div class="notch-time" id="notch-time-fullscreen">12:00</div>
+            <div class="siri-icon" id="siri-icon-fullscreen">
+                <div class="siri-wave"></div>
+                <div class="siri-wave"></div>
+                <div class="siri-wave"></div>
+                <div class="siri-wave"></div>
+                <div class="siri-wave"></div>
+            </div>
+        </div>
+        
+        <button class="notch-close-btn" id="notch-close-btn">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <ul class="notch-fullscreen-menu">
+            <li><a href="#" class="notch-fullscreen-menu-item" data-category="footwear">FOOTWEAR</a></li>
+            <li><a href="#" class="notch-fullscreen-menu-item" data-category="apparel">APPAREL</a></li>
+            <li><a href="#" class="notch-fullscreen-menu-item" data-category="accessories">ACCESSORIES</a></li>
+            <li><a href="#" class="notch-fullscreen-menu-item" data-category="all">ALL PRODUCTS</a></li>
+            <li><a href="#" id="fullscreen-cart" class="notch-fullscreen-menu-item">CART <span class="cart-badge-expanded" id="cart-count-fullscreen">0</span></a></li>
+        </ul>
+    </div>
+            </div>
+
+
+
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splash-screen">
+        <div class="splash-logo">BLXCK</div>
+        <div class="splash-tagline">BE DIFFERENT</div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+
+    <!-- Voice Assistant -->
+    <div class="voice-assistant" id="voice-assistant">
+        <div class="siri-icon" id="siri-icon">
+            <div class="siri-wave"></div>
+            <div class="siri-wave"></div>
+            <div class="siri-wave"></div>
+            <div class="siri-wave"></div>
+            <div class="siri-wave"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Products Section -->
+    <section class="products-section">
+        <div class="products-grid" id="products-grid">
+            <!-- Footwear Products -->
+                        <!-- Footwear Products -->
+                            <div class="product-item" data-category="footwear" data-product-id="1" data-price="4299" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="BOOST">
+                    <h3>BOOST</h3>
+                </div>
+
+                <div class="product-item" data-category="footwear" data-product-id="2" data-price="5399" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="WAVE">
+                    <h3>WAVE</h3>
+                </div>
+
+                <div class="product-item" data-category="footwear" data-product-id="3" data-price="1299">
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="BONE">
+                    <h3>BONE</h3>
+                </div>
+
+                <div class="product-item" data-category="footwear" data-product-id="4" data-price="3799">
+                    <img src="https://images.unsplash.com/photo-1551107696-a4b57dc684fd?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="STONE">
+                    <h3>STONE</h3>
+                </div>
+
+            <!-- Apparel Products -->
+                <div class="product-item" data-category="apparel" data-product-id="5" data-price="3599">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a9b952c11ae?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="GAP">
+                    <h3>GAP</h3>
+                </div>
+
+                <div class="product-item" data-category="apparel" data-product-id="6" data-price="1799">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="SEASON">
+                    <h3>SEASON</h3>
+                </div>
+
+                <div class="product-item" data-category="apparel" data-product-id="7" data-price="2899">
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="PANTS">
+                    <h3>PANTS</h3>
+                </div>
+
+                <div class="product-item" data-category="apparel" data-product-id="8" data-price="6799">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="JACKET">
+                    <h3>JACKET</h3>
+                </div>
+
+                <!-- Additional Products -->
+                <div class="product-item" data-category="footwear" data-product-id="13" data-price="3999">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="FOAM">
+                    <h3>FOAM</h3>
+                </div>
+
+                <div class="product-item" data-category="footwear" data-product-id="14" data-price="4599">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="KNIT">
+                    <h3>KNIT</h3>
+                </div>
+
+                <div class="product-item" data-category="apparel" data-product-id="15" data-price="2199">
+                    <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="TANK">
+                    <h3>TANK</h3>
+                </div>
+
+                <div class="product-item" data-category="accessories" data-product-id="16" data-price="1299">
+                    <img src="https://images.unsplash.com/photo-1553735814-c03d012ebd1f?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="BELT">
+                    <h3>BELT</h3>
+                </div>
+
+                <div class="product-item" data-category="footwear" data-product-id="17" data-price="5199">
+                    <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="HIGH">
+                    <h3>HIGH</h3>
+                </div>
+
+                <div class="product-item" data-category="apparel" data-product-id="18" data-price="2799">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="SWEAT">
+                    <h3>SWEAT</h3>
+                </div>
+
+                <div class="product-item" data-category="accessories" data-product-id="19" data-price="899">
+                    <img src="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="MASK">
+                    <h3>MASK</h3>
+                </div>
+
+                <div class="product-item" data-category="footwear" data-product-id="20" data-price="3299">
+                    <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="LOW">
+                    <h3>LOW</h3>
+                </div>
+
+                <div class="product-item" data-category="apparel" data-product-id="21" data-price="4199">
+                    <img src="https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="COAT">
+                    <h3>COAT</h3>
+                </div>
+
+                <div class="product-item" data-category="accessories" data-product-id="22" data-price="1599">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="CHAIN">
+                    <h3>CHAIN</h3>
+                </div>
+
+                <div class="product-item" data-category="footwear" data-product-id="23" data-price="4799">
+                    <img src="https://images.unsplash.com/photo-1608667508764-6033cd58d185?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="RUNNER">
+                    <h3>RUNNER</h3>
+                </div>
+
+                <div class="product-item" data-category="apparel" data-product-id="24" data-price="1999">
+                    <img src="https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="POLO">
+                    <h3>POLO</h3>
+                </div>
+
+                <div class="product-item" data-category="accessories" data-product-id="25" data-price="699">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="RING">
+                    <h3>RING</h3>
+                </div>
+
+                <div class="product-item" data-category="footwear" data-product-id="26" data-price="2899">
+                    <img src="https://images.unsplash.com/photo-1579952363873-27d3bfad9c0d?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="SLIP">
+                    <h3>SLIP</h3>
+                </div>
+
+                <div class="product-item" data-category="apparel" data-product-id="27" data-price="3199">
+                    <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="VEST">
+                    <h3>VEST</h3>
+                </div>
+
+                <div class="product-item" data-category="accessories" data-product-id="28" data-price="1199">
+                    <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="GLOVE">
+                    <h3>GLOVE</h3>
+                </div>
+
+                <div class="product-item" data-category="footwear" data-product-id="29" data-price="5599">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="BOOT">
+                    <h3>BOOT</h3>
+                </div>
+
+                <div class="product-item" data-category="apparel" data-product-id="30" data-price="2499">
+                    <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="SHIRT">
+                    <h3>SHIRT</h3>
+                </div>
+
+                <div class="product-item" data-category="accessories" data-product-id="31" data-price="799">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="WATCH">
+                    <h3>WATCH</h3>
+                </div>
+
+                <div class="product-item" data-category="footwear" data-product-id="32" data-price="4399">
+                    <img src="https://images.unsplash.com/photo-1520256862855-398228c41684?ixlib=rb-4.0.3&w=400&h=400&fit=crop" alt="MID">
+                    <h3>MID</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">CART</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-total">
+            <div class="total-row">
+                <span class="total-label">TOTAL:</span>
+                <span class="total-amount">R <span id="total-amount">0</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sliding Footer -->
+    <footer class="sliding-footer">
+        <button class="footer-toggle" id="footer-toggle" onclick="toggleFooter()">
+            <i class="fas fa-chevron-right" id="footer-icon"></i>
+        </button>
+        <div class="footer-content" id="footer-content">
+            <div class="footer-links">
+                <a href="#" class="footer-link">CONTACT</a>
+                <a href="#" class="footer-link">TERMS</a>
+                <a href="#" class="footer-link">PRIVACY</a>
+                <a href="#" class="footer-link">ACCESSIBILITY</a>
+                <a href="#" class="footer-link">COOKIES</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Third-Party Scripts -->
+    <!-- AOS (Animate On Scroll) -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Swiper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <!-- Google Analytics -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        // gtag('config', 'GA_MEASUREMENT_ID'); // Commented out to prevent errors
+        
+        // Enhanced E-commerce Tracking
+        function trackPurchase(item) {
+            gtag('event', 'purchase', {
+                transaction_id: Date.now(),
+                value: item.price / 100,
+                currency: 'ZAR',
+                items: [{
+                    item_id: item.id,
+                    item_name: item.name,
+                    category: item.category,
+                    price: item.price / 100,
+                    quantity: 1
+                }]
+            });
+        }
+        
+        function trackAddToCart(item) {
+            gtag('event', 'add_to_cart', {
+                currency: 'ZAR',
+                value: item.price / 100,
+                items: [{
+                    item_id: item.id,
+                    item_name: item.name,
+                    category: item.category,
+                    price: item.price / 100,
+                    quantity: 1
+                }]
+            });
+        }
+    </script>
+    
+    <!-- Hotjar Heatmaps & User Behavior (Free tier) -->
+    <script>
+        (function(h,o,t,j,a,r){
+            h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+            h._hjSettings={hjid:3456789,hjsv:6}; // Replace with actual Hotjar ID
+            a=o.getElementsByTagName('head')[0];
+            r=o.createElement('script');r.async=1;
+            r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+            a.appendChild(r);
+        })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+    </script>
+
+    <!-- Footer Toggle Script -->
+    <script>
+        function toggleFooter() {
+            const footerContent = document.getElementById('footer-content');
+            const footerToggle = document.getElementById('footer-toggle');
+            const footerIcon = document.getElementById('footer-icon');
+            
+            const isActive = footerContent.classList.contains('active');
+            
+            if (isActive) {
+                // Slide out (right to left)
+                footerContent.classList.remove('active');
+                footerToggle.classList.remove('active');
+                footerIcon.className = 'fas fa-chevron-right';
+            } else {
+                // Slide in (left to right)
+                footerContent.classList.add('active');
+                footerToggle.classList.add('active');
+                footerIcon.className = 'fas fa-times';
+            }
+        }
+        
+        // Close footer when clicking outside
+        document.addEventListener('click', function(event) {
+            const footer = document.querySelector('.sliding-footer');
+            const footerContent = document.getElementById('footer-content');
+            
+            if (!footer.contains(event.target) && footerContent.classList.contains('active')) {
+                toggleFooter();
+            }
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

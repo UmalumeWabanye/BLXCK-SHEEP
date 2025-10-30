@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLXCK - Product Details</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Third-Party Integrations -->
+    <!-- Google Analytics removed to prevent console errors -->
+    <!-- To add GA: Replace GA_MEASUREMENT_ID with actual tracking ID -->
+    
+    <!-- Font Awesome Icons (Free CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS (Animate On Scroll) Library (Free) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="product-detail-page">
+    <!-- Dynamic Notch Navigation -->
+    <header class="dynamic-notch-header">
+        <div class="dynamic-notch notch-compact" id="dynamic-notch">
+            <div class="notch-content">
+                <!-- Compact State: Logo + Time -->
+                <div class="notch-compact-content" id="notch-compact">
+                    <div class="yeezy-logo">
+                        <span>BLXCK</span>
+                    </div>
+                    <div class="notch-time" id="notch-time">12:00</div>
+                    <div class="status-indicator"></div>
+                </div>
+
+                <!-- Expanded State: Nav Items + Center Logo/Time -->
+                <div class="notch-expanded-content" id="notch-expanded" style="display: none;">
+                    <div class="notch-nav-section left">
+                        <a href="index.html#footwear" class="notch-nav-item" data-category="footwear" data-description="Footwear collection">
+                            <span>FOOTWEAR</span>
+                        </a>
+                        <a href="index.html#apparel" class="notch-nav-item" data-category="apparel" data-description="Apparel collection">
+                            <span>APPAREL</span>
+                        </a>
+                    </div>
+
+                    <div class="notch-center">
+                        <div class="yeezy-logo-small">
+                            <span>BLXCK</span>
+                        </div>
+                        <div class="notch-time-small" id="notch-time-expanded">12:00</div>
+                    </div>
+
+                    <div class="notch-nav-section right">
+                        <a href="index.html#accessories" class="notch-nav-item" data-category="accessories" data-description="Accessories collection">
+                            <span>ACCESSORIES</span>
+                        </a>
+                        <button class="notch-nav-item cart-action" id="cart-icon-expanded" data-description="Shopping cart">
+                            <span>CART</span>
+                            <span class="cart-badge-expanded" id="cart-count-expanded">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Back Button -->
+    <div class="back-button-container">
+        <button class="back-button" onclick="goBack()">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+    </div>
+
+    <!-- Product Detail Content -->
+    <div class="product-detail-container" style="display: block;">
+        <!-- Voice Assistant for Product Detail -->
+        <div class="detail-voice-assistant">
+            <div class="detail-siri-icon" onclick="speakProductDetails()">
+                <div class="siri-wave"></div>
+                <div class="siri-wave"></div>
+                <div class="siri-wave"></div>
+                <div class="siri-wave"></div>
+                <div class="siri-wave"></div>
+            </div>
+        </div>
+
+        <div class="product-detail-content">
+            <div class="product-detail-image-container">
+                <!-- Navigation Arrows -->
+                <button class="nav-arrow nav-arrow-left" onclick="previousProduct()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <img src="" alt="Product Image" class="product-detail-image" id="product-detail-image">
+                
+                <button class="nav-arrow nav-arrow-right" onclick="nextProduct()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Image Pagination -->
+            <div class="image-pagination" id="image-pagination">
+                <div class="pagination-dots"></div>
+            </div>
+            
+            <div class="product-detail-info">
+                <div class="product-detail-text">
+                    <h2 class="product-detail-code" id="product-detail-code">PRODUCT CODE</h2>
+                    <p class="product-detail-price" id="product-detail-price">R 0</p>
+                </div>
+                <button class="add-to-cart-detail" id="add-to-cart-btn" onclick="toggleSizeSelection()">
+                    <i class="fas fa-plus" id="add-to-cart-icon"></i>
+                </button>
+                
+                <!-- Size Selection -->
+                <div class="size-selection" id="size-selection" style="display: none;">
+                    <div class="size-options">
+                        <div class="size-option" onclick="selectSize('XS')">XS</div>
+                        <div class="size-option" onclick="selectSize('S')">S</div>
+                        <div class="size-option" onclick="selectSize('M')">M</div>
+                        <div class="size-option" onclick="selectSize('L')">L</div>
+                        <div class="size-option" onclick="selectSize('XL')">XL</div>
+                        <div class="size-option" onclick="selectSize('XXL')">XXL</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-total" id="cart-total" style="display: none;">
+            <div class="total-amount">
+                <strong>Total: R <span id="total-price">0</span></strong>
+            </div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        // Product data
+        const products = [
+            { id: 1, name: "BLXCK RUNNER", price: 3500, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=600&fit=crop&crop=center" },
+            { id: 2, name: "BLXCK SLIDE", price: 1200, image: "https://images.unsplash.com/photo-1594219714638-e52c0e3065a6?w=800&h=600&fit=crop&crop=center" },
+            { id: 3, name: "BLXCK HIGH", price: 4200, image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&h=600&fit=crop&crop=center" },
+            { id: 4, name: "BLXCK BOOST", price: 3800, image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800&h=600&fit=crop&crop=center" },
+            { id: 5, name: "BLXCK FOAM", price: 2800, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=800&h=600&fit=crop&crop=center" },
+            { id: 6, name: "BLXCK COURT", price: 3300, image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop&crop=center" },
+            { id: 7, name: "BLXCK TRAINER", price: 2900, image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=800&h=600&fit=crop&crop=center" },
+            { id: 8, name: "BLXCK SPORT", price: 3100, image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800&h=600&fit=crop&crop=center" },
+            { id: 9, name: "BLXCK STREET", price: 2700, image: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=600&fit=crop&crop=center" },
+            { id: 10, name: "BLXCK CASUAL", price: 2500, image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=800&h=600&fit=crop&crop=center" },
+            { id: 11, name: "BLXCK COMFORT", price: 2200, image: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=800&h=600&fit=crop&crop=center" },
+            { id: 12, name: "BLXCK LUXURY", price: 5500, image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=800&h=600&fit=crop&crop=center" },
+            { id: 13, name: "BLXCK ELITE", price: 4800, image: "https://images.unsplash.com/photo-1583743814966-8936f37f4678?w=800&h=600&fit=crop&crop=center" },
+            { id: 14, name: "BLXCK PREMIUM", price: 4500, image: "https://images.unsplash.com/photo-1552066344-2464c1135c32?w=800&h=600&fit=crop&crop=center" },
+            { id: 15, name: "BLXCK EDITION", price: 3900, image: "https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=800&h=600&fit=crop&crop=center" },
+            { id: 16, name: "BLXCK CLASSIC", price: 3200, image: "https://images.unsplash.com/photo-1562183241-b937e95585b6?w=800&h=600&fit=crop&crop=center" },
+            { id: 17, name: "BLXCK URBAN", price: 2900, image: "https://images.unsplash.com/photo-1520256862855-398228c41684?w=800&h=600&fit=crop&crop=center" },
+            { id: 18, name: "BLXCK MODERN", price: 3400, image: "https://images.unsplash.com/photo-1595341888016-a392ef81b2de?w=800&h=600&fit=crop&crop=center" },
+            { id: 19, name: "BLXCK FLEX", price: 2600, image: "https://images.unsplash.com/photo-1584735175315-9d5df23860e6?w=800&h=600&fit=crop&crop=center" },
+            { id: 20, name: "BLXCK SWIFT", price: 3100, image: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=800&h=600&fit=crop&crop=center" },
+            { id: 21, name: "BLXCK FORCE", price: 3700, image: "https://images.unsplash.com/photo-1607522370275-f14206abe5d3?w=800&h=600&fit=crop&crop=center" },
+            { id: 22, name: "BLXCK WAVE", price: 2800, image: "https://images.unsplash.com/photo-1556906781-9a412961c28c?w=800&h=600&fit=crop&crop=center" },
+            { id: 23, name: "BLXCK STORM", price: 3500, image: "https://images.unsplash.com/photo-1564466809058-bf4114613385?w=800&h=600&fit=crop&crop=center" },
+            { id: 24, name: "BLXCK POWER", price: 4100, image: "https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?w=800&h=600&fit=crop&crop=center" },
+            { id: 25, name: "BLXCK IMPACT", price: 3300, image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=800&h=600&fit=crop&crop=center" },
+            { id: 26, name: "BLXCK FLOW", price: 2700, image: "https://images.unsplash.com/photo-1615464662324-65fb4996dedc?w=800&h=600&fit=crop&crop=center" },
+            { id: 27, name: "BLXCK SHINE", price: 4000, image: "https://images.unsplash.com/photo-1612902456551-333ac5afa26e?w=800&h=600&fit=crop&crop=center" },
+            { id: 28, name: "BLXCK FUTURE", price: 5200, image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800&h=600&fit=crop&crop=center" }
+        ];
+
+        // Current product index and image index
+        let currentProductIndex = 0;
+        let currentImageIndex = 0;
+        let sizeSelectionActive = false;
+        let originalProductName = '';
+
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Product images (multiple images per product)
+        const productImages = {
+            1: [
+                "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=600&fit=crop&crop=center", 
+                "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800&h=600&fit=crop&crop=center",
+                "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&h=600&fit=crop&crop=center"
+            ],
+            2: [
+                "https://images.unsplash.com/photo-1594219714638-e52c0e3065a6?w=800&h=600&fit=crop&crop=center", 
+                "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=600&fit=crop&crop=center"
+            ],
+            3: [
+                "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&h=600&fit=crop&crop=center", 
+                "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800&h=600&fit=crop&crop=center",
+                "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=600&fit=crop&crop=center",
+                "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=600&fit=crop&crop=center"
+            ],
+            // Add more product images as needed
+        };
+
+        // Available sizes
+        const availableSizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get product ID from URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            
+            if (productId) {
+                currentProductIndex = products.findIndex(p => p.id === productId);
+                if (currentProductIndex === -1) currentProductIndex = 0;
+            }
+            
+            displayProduct();
+            updateTime();
+            setInterval(updateTime, 1000);
+            setupNotchInteractions();
+            updateCartCount();
+            setupScrollNavigation();
+        });
+
+        function displayProduct() {
+            const product = products[currentProductIndex];
+            currentImageIndex = 0; // Reset image index when changing products
+            
+            // Get images for current product or fallback to default
+            const images = productImages[product.id] || [product.image];
+            document.getElementById('product-detail-image').src = images[currentImageIndex];
+            
+            // Reset to original name if size selection was active
+            originalProductName = product.name;
+            if (!sizeSelectionActive) {
+                document.getElementById('product-detail-code').textContent = product.name;
+            }
+            document.getElementById('product-detail-price').textContent = `R ${product.price.toLocaleString()}`;
+            
+            // Update pagination
+            updateImagePagination();
+            
+            // Update page title
+            document.title = `BLXCK - ${product.name}`;
+        }
+
+        function updateImagePagination() {
+            const product = products[currentProductIndex];
+            const images = productImages[product.id] || [product.image];
+            const paginationContainer = document.querySelector('.pagination-dots');
+            
+            // Clear existing dots
+            paginationContainer.innerHTML = '';
+            
+            // Only show pagination if there are multiple images
+            const paginationElement = document.getElementById('image-pagination');
+            if (images.length <= 1) {
+                paginationElement.style.display = 'none';
+                return;
+            }
+            
+            paginationElement.style.display = 'flex';
+            
+            // Create dots for each image
+            images.forEach((image, index) => {
+                const dot = document.createElement('div');
+                dot.className = `pagination-dot ${index === currentImageIndex ? 'active' : ''}`;
+                dot.onclick = () => goToImage(index);
+                paginationContainer.appendChild(dot);
+            });
+        }
+
+        function goToImage(imageIndex) {
+            if (sizeSelectionActive) return;
+            
+            const product = products[currentProductIndex];
+            const images = productImages[product.id] || [product.image];
+            
+            currentImageIndex = imageIndex;
+            document.getElementById('product-detail-image').src = images[currentImageIndex];
+            updateImagePagination();
+        }
+
+        // Arrow functions now cycle through images of current product
+        function previousProduct() {
+            if (sizeSelectionActive) return; // Disable during size selection
+            
+            const product = products[currentProductIndex];
+            const images = productImages[product.id] || [product.image];
+            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+            document.getElementById('product-detail-image').src = images[currentImageIndex];
+            updateImagePagination();
+        }
+
+        function nextProduct() {
+            if (sizeSelectionActive) return; // Disable during size selection
+            
+            const product = products[currentProductIndex];
+            const images = productImages[product.id] || [product.image];
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            document.getElementById('product-detail-image').src = images[currentImageIndex];
+            updateImagePagination();
+        }
+
+        // Scroll navigation for changing products
+        function setupScrollNavigation() {
+            let scrollTimeout;
+            
+            window.addEventListener('wheel', function(e) {
+                if (sizeSelectionActive) return; // Disable during size selection
+                
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    if (e.deltaY > 0) {
+                        // Scroll down - next product
+                        currentProductIndex = (currentProductIndex + 1) % products.length;
+                        displayProduct();
+                    } else if (e.deltaY < 0) {
+                        // Scroll up - previous product
+                        currentProductIndex = (currentProductIndex - 1 + products.length) % products.length;
+                        displayProduct();
+                    }
+                }, 100); // Debounce scrolling
+            });
+        }
+
+        // Size selection functionality
+        let selectedSize = '';
+
+        function toggleSizeSelection() {
+            const sizeSelection = document.getElementById('size-selection');
+            const productCode = document.getElementById('product-detail-code');
+            const addIcon = document.getElementById('add-to-cart-icon');
+            
+            if (!sizeSelectionActive) {
+                // Show size selection
+                sizeSelectionActive = true;
+                sizeSelection.style.display = 'block';
+                setTimeout(() => {
+                    sizeSelection.classList.add('show');
+                }, 10);
+                
+                // Change text to "Select Size"
+                productCode.textContent = 'SELECT SIZE';
+                
+                // Change + to X
+                addIcon.className = 'fas fa-times';
+            } else {
+                // Hide size selection
+                closeSizeSelection();
+            }
+        }
+
+        function closeSizeSelection() {
+            const sizeSelection = document.getElementById('size-selection');
+            const productCode = document.getElementById('product-detail-code');
+            const addIcon = document.getElementById('add-to-cart-icon');
+            
+            sizeSelectionActive = false;
+            sizeSelection.classList.remove('show');
+            setTimeout(() => {
+                sizeSelection.style.display = 'none';
+            }, 300);
+            
+            // Restore original product name
+            productCode.textContent = originalProductName;
+            
+            // Change X back to +
+            addIcon.className = 'fas fa-plus';
+            
+            // Clear selected size
+            selectedSize = '';
+            document.querySelectorAll('.size-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+        }
+
+        function selectSize(size) {
+            selectedSize = size;
+            
+            // Update size option styling
+            document.querySelectorAll('.size-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+            
+            // Add to cart with selected size
+            setTimeout(() => {
+                addToCartFromDetail();
+                closeSizeSelection();
+            }, 500);
+        }
+
+        function addToCartFromDetail() {
+            const product = products[currentProductIndex];
+            const productName = selectedSize ? `${product.name} - ${selectedSize}` : product.name;
+            const existingItem = cart.find(item => item.id === product.id && item.size === selectedSize);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: productName,
+                    price: product.price,
+                    quantity: 1,
+                    size: selectedSize || 'One Size'
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+            
+            // Visual feedback
+            const button = document.querySelector('.add-to-cart-detail');
+            button.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                button.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartBadges = document.querySelectorAll('#cart-count-expanded');
+            cartBadges.forEach(badge => {
+                badge.textContent = totalItems;
+            });
+        }
+
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cart-sidebar');
+            cartSidebar.classList.toggle('open');
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">Your cart is empty</p>';
+                cartTotal.style.display = 'none';
+                return;
+            }
+            
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>Quantity: ${item.quantity}</p>
+                    </div>
+                    <div class="cart-item-price">R ${(item.price * item.quantity).toLocaleString()}</div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            document.getElementById('total-price').textContent = total.toLocaleString();
+            cartTotal.style.display = 'block';
+        }
+
+        // Voice assistant functionality
+        function speakProductDetails() {
+            const product = products[currentProductIndex];
+            const messages = [
+                `Yo! Check out this fire ${product.name}! Only R${product.price.toLocaleString()} - that's a steal for this level of heat! 🔥`,
+                `Don't sleep on the ${product.name}! At R${product.price.toLocaleString()}, this is your chance to level up your game! Everyone's gonna want these! 💯`,
+                `The ${product.name} is absolutely insane! R${product.price.toLocaleString()} for pure luxury? That's limited time only - grab it before it's gone! ⚡`,
+                `Bro, the ${product.name} is selling out FAST! R${product.price.toLocaleString()} won't last long - secure the bag now! 🚀`,
+                `This ${product.name} is straight up iconic! R${product.price.toLocaleString()} for this masterpiece? Your future self will thank you! ✨`
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(randomMessage);
+                utterance.rate = 1.2;
+                utterance.pitch = 1.1;
+                utterance.volume = 0.9;
+                
+                const voices = speechSynthesis.getVoices();
+                const energeticVoice = voices.find(voice => 
+                    voice.name.includes('Google') || 
+                    voice.name.includes('Microsoft') ||
+                    voice.name.includes('Alex') ||
+                    voice.name.includes('Samantha')
+                );
+                
+                if (energeticVoice) {
+                    utterance.voice = energeticVoice;
+                }
+                
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Time functionality
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour12: false, 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            const timeElements = document.querySelectorAll('#notch-time, #notch-time-expanded');
+            timeElements.forEach(element => {
+                if (element) element.textContent = timeString;
+            });
+        }
+
+        // Notch interactions
+        function setupNotchInteractions() {
+            const notch = document.getElementById('dynamic-notch');
+            const compactContent = document.getElementById('notch-compact');
+            const expandedContent = document.getElementById('notch-expanded');
+            
+            if (!notch || !compactContent || !expandedContent) {
+                console.error('Notch elements not found');
+                return;
+            }
+            
+            let isExpanded = false;
+            let hoverTimeout = null;
+            let isAnimating = false;
+            
+            // Function to expand notch
+            function expandNotch() {
+                if (isExpanded || isAnimating) return;
+                isAnimating = true;
+                isExpanded = true;
+                
+                // Start expansion
+                notch.classList.remove('notch-compact');
+                notch.classList.add('notch-expanded');
+                
+                // Fade out compact content
+                compactContent.style.opacity = '0';
+                compactContent.style.transform = 'scale(0.8)';
+                
+                // After a short delay, switch content and start slide-out animation
+                setTimeout(() => {
+                    compactContent.style.display = 'none';
+                    expandedContent.style.display = 'flex';
+                    expandedContent.style.opacity = '1';
+                    
+                    // Start with nav items hidden behind the logo
+                    const leftNavItems = expandedContent.querySelectorAll('.notch-nav-section.left .notch-nav-item');
+                    const rightNavItems = expandedContent.querySelectorAll('.notch-nav-section.right .notch-nav-item, .notch-nav-section.right .cart-icon-container');
+                    
+                    // Initially hide all nav items (behind logo)
+                    leftNavItems.forEach(item => {
+                        item.classList.add('slide-hidden-left'); // Left items start from right (behind logo)
+                        item.classList.remove('slide-visible');
+                    });
+                    
+                    rightNavItems.forEach(item => {
+                        item.classList.add('slide-hidden-right'); // Right items start from left (behind logo)
+                        item.classList.remove('slide-visible');
+                    });
+                    
+                    // Staggered slide-out animation
+                    setTimeout(() => {
+                        leftNavItems.forEach((item, index) => {
+                            setTimeout(() => {
+                                item.classList.remove('slide-hidden-left');
+                                item.classList.add('slide-visible');
+                            }, index * 100);
+                        });
+                        
+                        rightNavItems.forEach((item, index) => {
+                            setTimeout(() => {
+                                item.classList.remove('slide-hidden-right');
+                                item.classList.add('slide-visible');
+                            }, index * 100);
+                        });
+                        
+                        setTimeout(() => {
+                            isAnimating = false;
+                        }, (Math.max(leftNavItems.length, rightNavItems.length) * 100) + 300);
+                    }, 100);
+                }, 200);
+            }
+            
+            // Function to collapse notch
+            function collapseNotch() {
+                if (!isExpanded || isAnimating) return;
+                isAnimating = true;
+                isExpanded = false;
+                
+                // Slide nav items back behind the logo
+                const leftNavItems = expandedContent.querySelectorAll('.notch-nav-section.left .notch-nav-item');
+                const rightNavItems = expandedContent.querySelectorAll('.notch-nav-section.right .notch-nav-item, .notch-nav-section.right .cart-icon-container');
+                
+                // Staggered slide-in animation (reverse order)
+                leftNavItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.classList.remove('slide-visible');
+                        item.classList.add('slide-hidden-left');
+                    }, (leftNavItems.length - index - 1) * 80);
+                });
+                
+                rightNavItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.classList.remove('slide-visible');
+                        item.classList.add('slide-hidden-right');
+                    }, (rightNavItems.length - index - 1) * 80);
+                });
+                
+                // After nav items slide in, start notch collapse
+                setTimeout(() => {
+                    // Update notch classes first
+                    notch.classList.remove('notch-expanded');
+                    notch.classList.add('notch-compact');
+                    
+                    // Switch content
+                    expandedContent.style.display = 'none';
+                    compactContent.style.display = 'flex';
+                    compactContent.style.opacity = '0';
+                    compactContent.style.transform = 'scale(0.8)';
+                    
+                    // Fade in compact content
+                    requestAnimationFrame(() => {
+                        compactContent.style.opacity = '1';
+                        compactContent.style.transform = 'scale(1)';
+                    });
+                    
+                    setTimeout(() => {
+                        isAnimating = false;
+                    }, 200);
+                }, 300);
+            }
+            
+            // Hover to expand (desktop)
+            notch.addEventListener('mouseenter', function() {
+                clearTimeout(hoverTimeout);
+                expandNotch();
+            });
+            
+            // Hover to collapse with delay (desktop)
+            notch.addEventListener('mouseleave', function() {
+                hoverTimeout = setTimeout(() => {
+                    collapseNotch();
+                }, 300); // 300ms delay before collapsing
+            });
+            
+            // Click to toggle (mobile/tablet)
+            notch.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Clear any pending hover timeouts
+                clearTimeout(hoverTimeout);
+                
+                if (isExpanded) {
+                    collapseNotch();
+                } else {
+                    expandNotch();
+                }
+            });
+            
+            // Also add click handlers for nav items to auto-collapse
+            const navItems = document.querySelectorAll('.notch-nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    clearTimeout(hoverTimeout);
+                    setTimeout(() => {
+                        collapseNotch();
+                    }, 200);
+                });
+            });
+            
+            // Keep expanded when hovering over expanded content
+            expandedContent.addEventListener('mouseenter', function() {
+                clearTimeout(hoverTimeout);
+            });
+            
+            expandedContent.addEventListener('mouseleave', function() {
+                hoverTimeout = setTimeout(() => {
+                    collapseNotch();
+                }, 300);
+            });
+        }
+
+        // Back navigation
+        function goBack() {
+            window.history.back();
+        }
+
+        // Cart icon click handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartButton = document.getElementById('cart-icon-expanded');
+            if (cartButton) {
+                cartButton.addEventListener('click', toggleCart);
+            }
+        });
+    </script>
+
+    <!-- Third-Party Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+    </script>
+
+    <!-- Third-party scripts removed to prevent console errors -->
+    <!-- To add Google Analytics: Replace GA_MEASUREMENT_ID with actual tracking ID -->
+    <!-- To add Hotjar: Replace YOUR_HOTJAR_ID with actual ID -->
+    <!-- To add Tawk.to: Replace YOUR_TAWK_ID with actual ID -->
+</body>
+</html>
